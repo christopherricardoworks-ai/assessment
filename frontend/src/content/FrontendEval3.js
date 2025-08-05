@@ -1,8 +1,19 @@
 import React, {Component, useState, useRef, useEffect} from "react";
 import {Row, Col, Typography, Card, Space} from "antd";
 const {Title, Text} = Typography;
+const { Option } = Select;
+function FrontendEval3({ users = [], roles = [], onRoleChange, onDisable, onInvite }) {
+   const handleRoleChange = (userId, newRoleId) => {
+    if (onRoleChange) {
+      onRoleChange(userId, newRoleId);
+    }
+  };
 
-function FrontendEval3(props) {
+  const handleDisable = (userId) => {
+    if (onDisable) {
+      onDisable(userId);
+    }
+  };
   return (
     <div>
       <div style={{margin: "20px"}}>
@@ -25,8 +36,67 @@ function FrontendEval3(props) {
           </Col>
           {/* Action Section */}
           <Col span={24}>
-            {/* Space for your work here! Please note - you are allowed to change anything in this document as you see fit, your work does not have to only reside in this section. */}
-          </Col>
+          <Card>
+            <Row justify="space-between" align="middle" style={{ marginBottom: 16 }}>
+              <Col>
+                <Title level={4}>Users</Title>
+              </Col>
+              <Col>
+                <Button type="primary" onClick={onInvite}>
+                  Invite
+                </Button>
+              </Col>
+            </Row>
+
+            <Table
+              dataSource={users}
+              rowKey="id"
+              size="small"
+              pagination={false}
+              bordered
+            >
+              <Table.Column
+                title="Username"
+                key="username"
+                render={(_, user) => user.username || "Not Registered"}
+              />
+              <Table.Column
+                title="Email"
+                key="email"
+                render={(_, user) => user.email || "No Email"}
+              />
+              <Table.Column
+                title="Role"
+                key="role"
+                render={(_, user) => (
+                  <Select
+                    value={user.role_id}
+                    onChange={(value) => handleRoleChange(user.id, value)}
+                    style={{ width: 160 }}
+                  >
+                    {roles.map((role) => (
+                      <Option key={role.id} value={role.id}>
+                        {role.name}
+                      </Option>
+                    ))}
+                  </Select>
+                )}
+              />
+              <Table.Column
+                title="Actions"
+                key="actions"
+                render={(_, user) => (
+                  <Button
+                    type="text"
+                    danger
+                    icon={<CloseOutlined />}
+                    onClick={() => handleDisable(user.id)}
+                  />
+                )}
+              />
+            </Table>
+          </Card>
+        </Col>
         </Row>
       </div>
     </div>

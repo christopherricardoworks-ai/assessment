@@ -3,6 +3,13 @@ import {Row, Col, Typography, Card} from "antd";
 const {Title, Text} = Typography;
 
 function FrontendEval2(props) {
+    const [counter, setCounter] = useState(0);
+      const getDisplayValue = () => {
+    if (counter % 4 === 0 && counter % 5 === 0) return "Superman";
+    if (counter % 4 === 0) return "Super";
+    if (counter % 5 === 0) return "Man";
+    return counter;
+  };
   return (
     <div>
       <div style={{margin: "20px"}}>
@@ -21,8 +28,20 @@ function FrontendEval2(props) {
             </Card>
           </Col>
           {/* Action Section */}
-          <Col span={24}>
-            {/* Space for your work here! Please note - you are allowed to change anything in this document as you see fit, your work does not have to only reside in this section. */}
+               <Col span={24}>
+            <Card>
+              <Title level={3}>Counter: {getDisplayValue()}</Title>
+              <div style={{ marginTop: 16 }}>
+                <button
+                  type="primary"
+                  onClick={() => setCounter(counter + 1)}
+                  style={{ marginRight: 8 }}
+                >
+                  Increment
+                </button>
+                <button onClick={() => setCounter(counter - 1)}>Decrement</button>
+              </div>
+            </Card>
           </Col>
         </Row>
       </div>

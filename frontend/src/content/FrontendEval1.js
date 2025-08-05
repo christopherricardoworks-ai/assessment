@@ -4,6 +4,14 @@ import {Row, Col, Button, Typography, Card, Space} from "antd";
 const {Title, Text} = Typography;
 
 function FrontendEval1(props) {
+   const [name, setName] = useState("");
+     const handleSubmit = () => {
+    if (name.trim()) {
+      alert(`Hello, ${name}`);
+    } else {
+      alert("Please enter your name first.");
+    }
+  };
   return (
     <div>
       <div style={{margin: "20px"}}>
@@ -21,8 +29,19 @@ function FrontendEval1(props) {
             </Card>
           </Col>
           {/* Action Section */}
-          <Col span={24}>
-            {/* Space for your work here! Please note - you are allowed to change anything in this document as you see fit, your work does not have to only reside in this section. */}
+           <Col span={24}>
+            <Card>
+              <input
+                placeholder="Enter your name"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                style={{ maxWidth: 300, marginBottom: 16 }}
+              />
+              <br />
+              <Button type="primary" onClick={handleSubmit}>
+                Submit
+              </Button>
+            </Card>
           </Col>
         </Row>
       </div>
